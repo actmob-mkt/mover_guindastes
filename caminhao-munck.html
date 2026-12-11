@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
 <script src="assets/js/site.js"></script>
-<style>*{box-sizing:border-box}body{margin:0;background:#F4F3EF;color:#141412;font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased}img{max-width:100%}a{color:#19206E;text-decoration:none}a:hover{color:#141A5C}::selection{background:#FFCE07;color:#141412}:focus-visible{outline:2px solid #FFCE07;outline-offset:3px}</style>
+<style>*{box-sizing:border-box}body{margin:0;background:#F4F3EF;color:#141412;font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased}img{max-width:100%}a{color:#19206E;text-decoration:none}a:hover{color:#141A5C}::selection{background:#FFCE07;color:#141412}:focus-visible{outline:2px solid #FFCE07;outline-offset:3px}#car-munck::-webkit-scrollbar{display:none}</style>
 </helmet>
 <dc-import name="Header" active="equip" hint-size="100%,120px"></dc-import>
 <main id="conteudo" style="padding-top:120px">
@@ -69,34 +69,48 @@
     </div>
   </div>
 </section>
-<section id="modelos" data-screen-label="Modelos munck" style="max-width:1280px;margin:0 auto;padding:clamp(64px,8vw,96px) clamp(16px,4vw,48px)">
+<section id="modelos" data-screen-label="Modelos" style="max-width:1280px;margin:0 auto;padding:clamp(64px,8vw,96px) clamp(16px,4vw,48px)">
   <div data-reveal="" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
     <div>
       <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:16px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:#19206E">03 — Modelos</div>
-      <h2 style="margin:16px 0 0;font-size:clamp(36px,4.5vw,60px);line-height:1;font-weight:800;letter-spacing:-0.035em">Dados técnicos</h2>
+      <h2 style="margin:16px 0 0;font-size:clamp(36px,4.5vw,60px);line-height:1;font-weight:800;letter-spacing:-0.035em">Escolha o modelo.</h2>
+      <p style="margin:16px 0 0;max-width:520px;font-size:16px;line-height:24px;color:#3C3B36">Arraste ou use as setas para ver os caminhões munck da frota. Cada modelo tem sua página com os dados técnicos completos.</p>
     </div>
-    <div role="tablist" aria-label="Modelos de caminhão munck" style="display:flex;flex-wrap:wrap;border:1px solid #19206E">
-      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
-        <button type="button" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.select }}" style="padding:12px 24px;border:0;background:{{ t.bg }};color:{{ t.fg }};font-family:'IBM Plex Mono',monospace;font-size:14px;line-height:20px;font-weight:600;cursor:pointer;transition:background-color 500ms cubic-bezier(0.32,0.72,0,1),color 500ms cubic-bezier(0.32,0.72,0,1)">{{ t.label }}</button>
-      </sc-for>
-    </div>
+    <div style="display:flex;gap:8px"><button type="button" onClick="{{ prev }}" aria-label="Modelo anterior" style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:1px solid #19206E;background:transparent;color:#19206E;cursor:pointer;transition:background-color 400ms cubic-bezier(0.32,0.72,0,1),color 400ms cubic-bezier(0.32,0.72,0,1)" style-hover="background:#19206E;color:#FFFFFF" style-active="transform:scale(0.96)"><i class="ph-bold ph-arrow-left" style="font-size:20px"></i></button><button type="button" onClick="{{ next }}" aria-label="Próximo modelo" style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:1px solid #19206E;background:transparent;color:#19206E;cursor:pointer;transition:background-color 400ms cubic-bezier(0.32,0.72,0,1),color 400ms cubic-bezier(0.32,0.72,0,1)" style-hover="background:#19206E;color:#FFFFFF" style-active="transform:scale(0.96)"><i class="ph-bold ph-arrow-right" style="font-size:20px"></i></button></div>
   </div>
-  <div role="tabpanel" style="margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:48px;align-items:start">
-    <div style="position:relative;aspect-ratio:4/3;background:#EAE8E2;overflow:hidden">
-      <img src="assets/img/mover-guindastes-08.jpg" alt="Caminhão munck em operação" style="width:100%;height:100%;object-fit:cover;display:block">
-      <div style="position:absolute;left:0;bottom:0;background:#FFCE07;padding:16px 24px;display:grid;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:16px;color:#19206E">Momento de carga</span><span style="font-size:36px;line-height:40px;font-weight:800;letter-spacing:-0.03em">{{ m.cap }}</span></div>
-    </div>
-    <div>
-      <h3 style="margin:0 0 24px;font-size:30px;line-height:36px;font-weight:700;letter-spacing:-0.02em">{{ m.nome }}</h3>
-      <table style="width:100%;border-collapse:collapse;font-size:16px;line-height:24px">
-        <caption style="text-align:left;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:16px;letter-spacing:0.08em;text-transform:uppercase;color:#19206E;padding-bottom:12px;border-bottom:2px solid #19206E">Ficha técnica · {{ m.code }}</caption>
-        <tbody>
-          <sc-for list="{{ m.rows }}" as="r" hint-placeholder-count="10">
-            <tr style="border-bottom:1px solid rgba(20,20,18,0.14)"><th scope="row" style="text-align:left;font-weight:400;color:#3C3B36;padding:12px 16px 12px 0">{{ r.k }}</th><td style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;white-space:nowrap;padding:12px 0">{{ r.v }}</td></tr>
-          </sc-for>
-        </tbody>
-      </table>
-    </div>
+  <div id="car-munck" role="region" aria-label="Carrossel de modelos" tabindex="0" style="margin-top:48px;display:grid;grid-auto-flow:column;grid-auto-columns:min(85%,400px);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:4px 0 8px">
+      <a href="munck-12606.html" style="scroll-snap-align:start;display:flex;flex-direction:column;background:#FFFFFF;border:1px solid rgba(20,20,18,0.14);color:#141412;transition:border-color 500ms cubic-bezier(0.32,0.72,0,1),transform 500ms cubic-bezier(0.32,0.72,0,1)" style-hover="border-color:#19206E;color:#141412;transform:translateY(-4px)">
+        <div style="position:relative;aspect-ratio:4/3;overflow:hidden;background:#EAE8E2"><img src="assets/img/mover-guindastes-05.jpg" alt="Caminhão estilo munck 12606" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:0;bottom:0;background:#FFCE07;padding:10px 16px;display:grid;gap:2px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:14px;color:#19206E">Momento de carga</span><span style="font-size:28px;line-height:32px;font-weight:800;letter-spacing:-0.03em">12.000 kg</span></span></div>
+        <div style="padding:24px;display:flex;flex-direction:column;gap:16px;flex:1">
+          <span style="font-size:24px;line-height:30px;font-weight:700;letter-spacing:-0.02em">Caminhão estilo munck 12606</span>
+          <div><div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(20,20,18,0.12);font-size:15px;line-height:22px"><span style="color:#57564F">Momento de carga</span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;text-align:right">12.000 kg</span></div><div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(20,20,18,0.12);font-size:15px;line-height:22px"><span style="color:#57564F">Alcance máximo horizontal</span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;text-align:right">11.100 mm</span></div><div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(20,20,18,0.12);font-size:15px;line-height:22px"><span style="color:#57564F">Capacidade a 2.000 mm</span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;text-align:right">6.000 kg</span></div></div>
+          <span style="margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-size:15px;line-height:20px;font-weight:700;color:#19206E">Ver ficha técnica<i class="ph-bold ph-arrow-right"></i></span>
+        </div>
+      </a>
+      <a href="munck-25607.html" style="scroll-snap-align:start;display:flex;flex-direction:column;background:#FFFFFF;border:1px solid rgba(20,20,18,0.14);color:#141412;transition:border-color 500ms cubic-bezier(0.32,0.72,0,1),transform 500ms cubic-bezier(0.32,0.72,0,1)" style-hover="border-color:#19206E;color:#141412;transform:translateY(-4px)">
+        <div style="position:relative;aspect-ratio:4/3;overflow:hidden;background:#EAE8E2"><img src="assets/img/mover-guindastes-08.jpg" alt="Caminhão com braço articulado 25607" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:0;bottom:0;background:#FFCE07;padding:10px 16px;display:grid;gap:2px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:14px;color:#19206E">Momento de carga</span><span style="font-size:28px;line-height:32px;font-weight:800;letter-spacing:-0.03em">25.000 kg</span></span></div>
+        <div style="padding:24px;display:flex;flex-direction:column;gap:16px;flex:1">
+          <span style="font-size:24px;line-height:30px;font-weight:700;letter-spacing:-0.02em">Caminhão com braço articulado 25607</span>
+          <div><div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(20,20,18,0.12);font-size:15px;line-height:22px"><span style="color:#57564F">Momento de carga</span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;text-align:right">25.000 kg</span></div><div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(20,20,18,0.12);font-size:15px;line-height:22px"><span style="color:#57564F">Alcance máximo horizontal</span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;text-align:right">13.260 mm</span></div><div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(20,20,18,0.12);font-size:15px;line-height:22px"><span style="color:#57564F">Capacidade a 2.000 mm</span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;text-align:right">12.500 kg</span></div></div>
+          <span style="margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-size:15px;line-height:20px;font-weight:700;color:#19206E">Ver ficha técnica<i class="ph-bold ph-arrow-right"></i></span>
+        </div>
+      </a>
+      <a href="munck-43507.html" style="scroll-snap-align:start;display:flex;flex-direction:column;background:#FFFFFF;border:1px solid rgba(20,20,18,0.14);color:#141412;transition:border-color 500ms cubic-bezier(0.32,0.72,0,1),transform 500ms cubic-bezier(0.32,0.72,0,1)" style-hover="border-color:#19206E;color:#141412;transform:translateY(-4px)">
+        <div style="position:relative;aspect-ratio:4/3;overflow:hidden;background:#EAE8E2"><img src="assets/img/mover-guindastes-10.jpg" alt="Caminhão com braço articulado 43507" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:0;bottom:0;background:#FFCE07;padding:10px 16px;display:grid;gap:2px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:14px;color:#19206E">Momento de carga</span><span style="font-size:28px;line-height:32px;font-weight:800;letter-spacing:-0.03em">43.000 kgm</span></span></div>
+        <div style="padding:24px;display:flex;flex-direction:column;gap:16px;flex:1">
+          <span style="font-size:24px;line-height:30px;font-weight:700;letter-spacing:-0.02em">Caminhão com braço articulado 43507</span>
+          <div><div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(20,20,18,0.12);font-size:15px;line-height:22px"><span style="color:#57564F">Momento de carga</span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;text-align:right">43.000 kgm</span></div><div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(20,20,18,0.12);font-size:15px;line-height:22px"><span style="color:#57564F">Alcance máximo horizontal</span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;text-align:right">17.180 mm</span></div><div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(20,20,18,0.12);font-size:15px;line-height:22px"><span style="color:#57564F">Capacidade a 2.000 mm</span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;text-align:right">21.500 kg</span></div></div>
+          <span style="margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-size:15px;line-height:20px;font-weight:700;color:#19206E">Ver ficha técnica<i class="ph-bold ph-arrow-right"></i></span>
+        </div>
+      </a>
+      <a href="munck-48507.html" style="scroll-snap-align:start;display:flex;flex-direction:column;background:#FFFFFF;border:1px solid rgba(20,20,18,0.14);color:#141412;transition:border-color 500ms cubic-bezier(0.32,0.72,0,1),transform 500ms cubic-bezier(0.32,0.72,0,1)" style-hover="border-color:#19206E;color:#141412;transform:translateY(-4px)">
+        <div style="position:relative;aspect-ratio:4/3;overflow:hidden;background:#EAE8E2"><img src="assets/img/mover-guindastes-13.jpg" alt="Caminhão com braço articulado 48507" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:0;bottom:0;background:#FFCE07;padding:10px 16px;display:grid;gap:2px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:14px;color:#19206E">Momento de carga</span><span style="font-size:28px;line-height:32px;font-weight:800;letter-spacing:-0.03em">48.600 kgm</span></span></div>
+        <div style="padding:24px;display:flex;flex-direction:column;gap:16px;flex:1">
+          <span style="font-size:24px;line-height:30px;font-weight:700;letter-spacing:-0.02em">Caminhão com braço articulado 48507</span>
+          <div><div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(20,20,18,0.12);font-size:15px;line-height:22px"><span style="color:#57564F">Momento de carga</span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;text-align:right">48.600 kgm</span></div><div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(20,20,18,0.12);font-size:15px;line-height:22px"><span style="color:#57564F">Alcance máximo horizontal</span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;text-align:right">17.180 mm</span></div><div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(20,20,18,0.12);font-size:15px;line-height:22px"><span style="color:#57564F">Capacidade a 2.000 mm</span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;text-align:right">24.300 kg</span></div></div>
+          <span style="margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-size:15px;line-height:20px;font-weight:700;color:#19206E">Ver ficha técnica<i class="ph-bold ph-arrow-right"></i></span>
+        </div>
+      </a>
   </div>
 </section>
 </main>
@@ -105,27 +119,25 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { tab: 0 };
+  scrollCar(dir) {
+    const el = document.getElementById('car-munck');
+    if (!el) return;
+    const card = el.firstElementChild;
+    const step = card ? card.getBoundingClientRect().width + 24 : el.clientWidth;
+    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+    const atStart = el.scrollLeft <= 4;
+    if (dir > 0 && atEnd) el.scrollTo({ left: 0 });
+    else if (dir < 0 && atStart) el.scrollTo({ left: el.scrollWidth });
+    else el.scrollBy({ left: dir * step });
+  }
   renderVals() {
-    const R = (arr) => arr.map(([k, v]) => ({ k, v }));
-    const base = (a, b, c, d, e, f) => [['Momento de carga útil', a], ['Alcance máximo vertical do solo', b], ['Alcance máximo horizontal', c], ['Alcance horizontal hidráulico', d], ['Ângulo de giro', '360°'], ['Capacidade máxima a 2.000 mm', e], ['Capacidade no alcance máximo', f]];
-    const ms = [
-      { code: '12606', nome: 'Caminhão estilo munck 12606', cap: '12.000 kg', rows: R([...base('12.000 kg', '4.310 mm', '11.100 mm', '6.420 mm', '6.000 kg', '1.130 kg'), ['Lateral', '7.300 mm'], ['Sapatas dianteiras, centro a centro', '4.960 mm'], ['Inclinação máxima da lança', '79°'], ['Lanças hidráulicas', '2'], ['Lanças mecânicas', '3'], ['Sapatas estabilizadoras', '2']]) },
-      { code: '25607', nome: 'Caminhão com braço articulado 25607', cap: '25.000 kg', rows: R([...base('25.000 kg', '17.070 mm', '13.260 mm', '7.640 mm', '12.500 kg', '1.370 kg'), ['Sapatas dianteiras, centro a centro', '5.402 mm'], ['Sapatas traseiras, centro a centro', '3.280 mm'], ['Inclinação máxima da lança', '81°'], ['Lanças hidráulicas', '2'], ['Lanças mecânicas', '3'], ['Sapatas estabilizadoras', '4']]) },
-      { code: '43507', nome: 'Caminhão com braço articulado 43507', cap: '43.000 kgm', rows: R([...base('43.000 kgm', '20.760 mm', '17.180 mm', '11.400 mm', '21.500 kg', '900 kg'), ['Sapatas dianteiras, centro a centro', '5.810 mm'], ['Sapatas traseiras, centro a centro', '3.280 mm'], ['Inclinação máxima da lança', '78°'], ['Lanças hidráulicas', '4'], ['Lanças mecânicas', '3'], ['Sapatas estabilizadoras', '4']]) },
-      { code: '48507', nome: 'Caminhão com braço articulado 48507', cap: '48.600 kgm', rows: R([...base('48.600 kgm', '20.760 mm', '17.180 mm', '11.400 mm', '24.300 kg', '1.080 kg'), ['Peso do equipamento standard', '4.650 kg'], ['Peso do sobrechassi', '850 kg'], ['Espaço para fixação', '1.430 mm'], ['Reservatório hidráulico', '103 l'], ['Circuito hidráulico', '118 l'], ['Pressão de trabalho', '200 kg/cm²'], ['Torque de giro', '3.275 kgm'], ['Vazão nominal da bomba', '54 l/min'], ['Sapatas dianteiras, centro a centro', '6.859 mm'], ['Sapatas traseiras, centro a centro', '4.476 mm'], ['Inclinação máxima da lança', '78°'], ['Lanças hidráulicas', '4'], ['Lanças mecânicas', '3'], ['Sapatas estabilizadoras', '4'], ['Eixo dianteiro do veículo', '6 t']]) }
-    ];
-    const cur = this.state.tab;
     const fins = [
       { t: 'Içamento', items: ['Cargas', 'Equipamentos', 'Estruturas metálicas', 'Geradores', 'Transformadores', 'Içamento industrial'] },
       { t: 'Mudança', items: ['Equipamentos pesados', 'Layout industrial', 'Máquinas', 'Máquinas industriais'] },
       { t: 'Remoção', items: ['Remoção industrial', 'Máquinas', 'Cargas pesadas', 'Geradores', 'Equipamentos', 'Transformadores', 'Remoção técnica'] },
       { t: 'Transporte e movimentação', items: ['Transporte industrial', 'Empilhadeiras', 'Cargas pesadas', 'Geradores', 'Máquinas gráficas', 'Máquinas injetoras', 'Máquinas operatrizes', 'Máquinas têxteis', 'Movimentação de máquinas'] }
     ].map(f => ({ ...f, c: String(f.items.length).padStart(2, '0') }));
-    return {
-      fins, m: ms[cur],
-      tabs: ms.map((x, i) => ({ label: x.code, on: i === cur, bg: i === cur ? '#19206E' : 'transparent', fg: i === cur ? '#FFFFFF' : '#19206E', select: () => this.setState({ tab: i }) }))
-    };
+    return { fins, prev: () => this.scrollCar(-1), next: () => this.scrollCar(1) };
   }
 }
 </script>

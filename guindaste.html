@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
 <script src="assets/js/site.js"></script>
-<style>*{box-sizing:border-box}body{margin:0;background:#F4F3EF;color:#141412;font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased}img{max-width:100%}a{color:#19206E;text-decoration:none}a:hover{color:#141A5C}::selection{background:#FFCE07;color:#141412}:focus-visible{outline:2px solid #FFCE07;outline-offset:3px}</style>
+<style>*{box-sizing:border-box}body{margin:0;background:#F4F3EF;color:#141412;font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased}img{max-width:100%}a{color:#19206E;text-decoration:none}a:hover{color:#141A5C}::selection{background:#FFCE07;color:#141412}:focus-visible{outline:2px solid #FFCE07;outline-offset:3px}#car-guindaste::-webkit-scrollbar{display:none}</style>
 </helmet>
 <dc-import name="Header" active="equip" hint-size="100%,120px"></dc-import>
 <main id="conteudo" style="padding-top:120px">
@@ -67,34 +67,40 @@
     </div>
   </div>
 </section>
-<section id="modelos" data-screen-label="Modelos guindaste" style="max-width:1280px;margin:0 auto;padding:clamp(64px,8vw,96px) clamp(16px,4vw,48px)">
+<section id="modelos" data-screen-label="Modelos" style="max-width:1280px;margin:0 auto;padding:clamp(64px,8vw,96px) clamp(16px,4vw,48px)">
   <div data-reveal="" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
     <div>
       <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:16px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:#19206E">03 — Modelos</div>
-      <h2 style="margin:16px 0 0;font-size:clamp(36px,4.5vw,60px);line-height:1;font-weight:800;letter-spacing:-0.035em">Ficha técnica</h2>
+      <h2 style="margin:16px 0 0;font-size:clamp(36px,4.5vw,60px);line-height:1;font-weight:800;letter-spacing:-0.035em">Escolha o modelo.</h2>
+      <p style="margin:16px 0 0;max-width:520px;font-size:16px;line-height:24px;color:#3C3B36">Arraste ou use as setas para ver os guindastes da frota. Cada modelo tem sua página com a ficha técnica completa.</p>
     </div>
-    <div role="tablist" aria-label="Modelos de guindaste" style="display:flex;border:1px solid #19206E">
-      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
-        <button type="button" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.select }}" style="padding:12px 24px;border:0;background:{{ t.bg }};color:{{ t.fg }};font-family:'IBM Plex Mono',monospace;font-size:14px;line-height:20px;font-weight:600;cursor:pointer;transition:background-color 500ms cubic-bezier(0.32,0.72,0,1),color 500ms cubic-bezier(0.32,0.72,0,1)">{{ t.label }}</button>
-      </sc-for>
-    </div>
+    <div style="display:flex;gap:8px"><button type="button" onClick="{{ prev }}" aria-label="Modelo anterior" style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:1px solid #19206E;background:transparent;color:#19206E;cursor:pointer;transition:background-color 400ms cubic-bezier(0.32,0.72,0,1),color 400ms cubic-bezier(0.32,0.72,0,1)" style-hover="background:#19206E;color:#FFFFFF" style-active="transform:scale(0.96)"><i class="ph-bold ph-arrow-left" style="font-size:20px"></i></button><button type="button" onClick="{{ next }}" aria-label="Próximo modelo" style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:1px solid #19206E;background:transparent;color:#19206E;cursor:pointer;transition:background-color 400ms cubic-bezier(0.32,0.72,0,1),color 400ms cubic-bezier(0.32,0.72,0,1)" style-hover="background:#19206E;color:#FFFFFF" style-active="transform:scale(0.96)"><i class="ph-bold ph-arrow-right" style="font-size:20px"></i></button></div>
   </div>
-  <div role="tabpanel" style="margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:48px">
-    <div style="position:relative;aspect-ratio:4/3;background:#EAE8E2;overflow:hidden">
-      <img src="assets/img/low-angle-view-of-telescopic-boom-with-hoist-of-yellow-crane-at-construction-site-against-cloudy-sky-rl8lfazsgnpg89ciz6u75p2qxx1kn5phz0886tkvdu.jpg" alt="Lança telescópica de guindaste" style="width:100%;height:100%;object-fit:cover;display:block">
-      <div style="position:absolute;left:0;bottom:0;background:#FFCE07;padding:16px 24px;display:grid;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:16px;color:#19206E">Capacidade</span><span style="font-size:48px;line-height:1;font-weight:800;letter-spacing:-0.04em">{{ m.cap }}</span></div>
-    </div>
-    <div>
-      <h3 style="margin:0;font-size:30px;line-height:36px;font-weight:700;letter-spacing:-0.02em">{{ m.nome }}</h3>
-      <sc-for list="{{ m.grupos }}" as="g" hint-placeholder-count="4">
-        <div style="margin-top:32px">
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:16px;letter-spacing:0.08em;text-transform:uppercase;color:#19206E;padding-bottom:12px;border-bottom:2px solid #19206E">{{ g.t }}</div>
-          <sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="2">
-            <div style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(20,20,18,0.14);font-size:16px;line-height:24px"><span style="color:#3C3B36">{{ r.k }}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;text-align:right">{{ r.v }}</span></div>
-          </sc-for>
+  <div id="car-guindaste" role="region" aria-label="Carrossel de modelos" tabindex="0" style="margin-top:48px;display:grid;grid-auto-flow:column;grid-auto-columns:min(85%,400px);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:4px 0 8px">
+      <a href="guindaste-20t.html" style="scroll-snap-align:start;display:flex;flex-direction:column;background:#FFFFFF;border:1px solid rgba(20,20,18,0.14);color:#141412;transition:border-color 500ms cubic-bezier(0.32,0.72,0,1),transform 500ms cubic-bezier(0.32,0.72,0,1)" style-hover="border-color:#19206E;color:#141412;transform:translateY(-4px)">
+        <div style="position:relative;aspect-ratio:4/3;overflow:hidden;background:#EAE8E2"><img src="assets/img/mover-guindastes-02.jpg" alt="Guindaste de 20 toneladas" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:0;bottom:0;background:#FFCE07;padding:10px 16px;display:grid;gap:2px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:14px;color:#19206E">Capacidade</span><span style="font-size:28px;line-height:32px;font-weight:800;letter-spacing:-0.03em">20 t</span></span></div>
+        <div style="padding:24px;display:flex;flex-direction:column;gap:16px;flex:1">
+          <span style="font-size:24px;line-height:30px;font-weight:700;letter-spacing:-0.02em">Guindaste de 20 toneladas</span>
+          <div><div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(20,20,18,0.12);font-size:15px;line-height:22px"><span style="color:#57564F">Carga máxima</span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;text-align:right">20.000 kg a 3 m</span></div><div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(20,20,18,0.12);font-size:15px;line-height:22px"><span style="color:#57564F">Lança</span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;text-align:right">18,6 m</span></div><div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(20,20,18,0.12);font-size:15px;line-height:22px"><span style="color:#57564F">Peso bruto</span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;text-align:right">26.200 kg</span></div></div>
+          <span style="margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-size:15px;line-height:20px;font-weight:700;color:#19206E">Ver ficha técnica<i class="ph-bold ph-arrow-right"></i></span>
         </div>
-      </sc-for>
-    </div>
+      </a>
+      <a href="guindaste-25t.html" style="scroll-snap-align:start;display:flex;flex-direction:column;background:#FFFFFF;border:1px solid rgba(20,20,18,0.14);color:#141412;transition:border-color 500ms cubic-bezier(0.32,0.72,0,1),transform 500ms cubic-bezier(0.32,0.72,0,1)" style-hover="border-color:#19206E;color:#141412;transform:translateY(-4px)">
+        <div style="position:relative;aspect-ratio:4/3;overflow:hidden;background:#EAE8E2"><img src="assets/img/mover-guindastes-09.jpg" alt="Guindaste de 25 toneladas" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:0;bottom:0;background:#FFCE07;padding:10px 16px;display:grid;gap:2px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:14px;color:#19206E">Capacidade</span><span style="font-size:28px;line-height:32px;font-weight:800;letter-spacing:-0.03em">25 t</span></span></div>
+        <div style="padding:24px;display:flex;flex-direction:column;gap:16px;flex:1">
+          <span style="font-size:24px;line-height:30px;font-weight:700;letter-spacing:-0.02em">Guindaste de 25 toneladas</span>
+          <div><div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(20,20,18,0.12);font-size:15px;line-height:22px"><span style="color:#57564F">Carga máxima</span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;text-align:right">25.000 kg a 3 m</span></div><div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(20,20,18,0.12);font-size:15px;line-height:22px"><span style="color:#57564F">Lança</span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;text-align:right">38,6 m</span></div><div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(20,20,18,0.12);font-size:15px;line-height:22px"><span style="color:#57564F">Peso bruto</span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;text-align:right">32.000 kg</span></div></div>
+          <span style="margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-size:15px;line-height:20px;font-weight:700;color:#19206E">Ver ficha técnica<i class="ph-bold ph-arrow-right"></i></span>
+        </div>
+      </a>
+      <a href="guindaste-80t.html" style="scroll-snap-align:start;display:flex;flex-direction:column;background:#FFFFFF;border:1px solid rgba(20,20,18,0.14);color:#141412;transition:border-color 500ms cubic-bezier(0.32,0.72,0,1),transform 500ms cubic-bezier(0.32,0.72,0,1)" style-hover="border-color:#19206E;color:#141412;transform:translateY(-4px)">
+        <div style="position:relative;aspect-ratio:4/3;overflow:hidden;background:#EAE8E2"><img src="assets/img/mover-guindastes-12.jpg" alt="Guindaste de 80 toneladas" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:0;bottom:0;background:#FFCE07;padding:10px 16px;display:grid;gap:2px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:14px;color:#19206E">Capacidade</span><span style="font-size:28px;line-height:32px;font-weight:800;letter-spacing:-0.03em">80 t</span></span></div>
+        <div style="padding:24px;display:flex;flex-direction:column;gap:16px;flex:1">
+          <span style="font-size:24px;line-height:30px;font-weight:700;letter-spacing:-0.02em">Guindaste de 80 toneladas</span>
+          <div><div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(20,20,18,0.12);font-size:15px;line-height:22px"><span style="color:#57564F">Carga máxima</span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;text-align:right">80.000 kg a 4 m</span></div><div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(20,20,18,0.12);font-size:15px;line-height:22px"><span style="color:#57564F">Lança</span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;text-align:right">45 m</span></div><div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(20,20,18,0.12);font-size:15px;line-height:22px"><span style="color:#57564F">Peso bruto</span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;text-align:right">45.000 kg</span></div></div>
+          <span style="margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-size:15px;line-height:20px;font-weight:700;color:#19206E">Ver ficha técnica<i class="ph-bold ph-arrow-right"></i></span>
+        </div>
+      </a>
   </div>
 </section>
 </main>
@@ -103,24 +109,19 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { tab: 0 };
+  scrollCar(dir) {
+    const el = document.getElementById('car-guindaste');
+    if (!el) return;
+    const card = el.firstElementChild;
+    const step = card ? card.getBoundingClientRect().width + 24 : el.clientWidth;
+    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+    const atStart = el.scrollLeft <= 4;
+    if (dir > 0 && atEnd) el.scrollTo({ left: 0 });
+    else if (dir < 0 && atStart) el.scrollTo({ left: el.scrollWidth });
+    else el.scrollBy({ left: dir * step });
+  }
   renderVals() {
-    const mk = (nome, cap, c, lanca, jib, lon, lat, comp, larg, alt, peso) => ({ nome, cap, grupos: [
-      { t: 'Capacidade', rows: [{ k: 'Carga máxima', v: c }, { k: 'Lança', v: lanca }, { k: 'JIB', v: jib }] },
-      { t: 'Abertura dos estabilizadores', rows: [{ k: 'Longitudinal', v: lon }, { k: 'Lateral', v: lat }] },
-      { t: 'Dimensões gerais', rows: [{ k: 'Comprimento', v: comp }, { k: 'Largura', v: larg }, { k: 'Altura', v: alt }] },
-      { t: 'Peso', rows: [{ k: 'Peso bruto', v: peso }] }
-    ] });
-    const ms = [
-      mk('Guindaste de 20 toneladas', '20 t', '20.000 kg a 3 m', '18,6 m', '8,5 m', '4.200 mm', '5.000 mm', '9.000 mm', '2.600 mm', '3.800 mm', '26.200 kg'),
-      mk('Guindaste de 25 toneladas', '25 t', '25.000 kg a 3 m', '38,6 m', '47,6 m', '4.800 mm', '6.000 mm', '12.300 mm', '2.600 mm', '3.350 mm', '32.000 kg'),
-      mk('Guindaste de 80 toneladas', '80 t', '80.000 kg a 4 m', '45 m', '60 m', '6.100 mm', '7.600 mm', '14.000 mm', '2.750 mm', '3.850 mm', '45.000 kg')
-    ];
-    const cur = this.state.tab;
-    return {
-      m: ms[cur],
-      tabs: ms.map((x, i) => ({ label: x.cap, on: i === cur, bg: i === cur ? '#19206E' : 'transparent', fg: i === cur ? '#FFFFFF' : '#19206E', select: () => this.setState({ tab: i }) }))
-    };
+    return { prev: () => this.scrollCar(-1), next: () => this.scrollCar(1) };
   }
 }
 </script>
